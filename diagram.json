@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "author": "Dharshini PS",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -6.46,
+      "left": -239.77,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled2",
+      "top": 12.74,
+      "left": 240.23,
+      "attrs": { "i2cAddress": "0x3d" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 188.6,
+      "left": 192,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 179,
+      "left": -220.8,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -154.9, "left": -19.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "oled1:GND", "esp:GND.1", "black", [ "v-19.2", "h153.6", "v172.8" ] ],
+    [ "oled1:VCC", "esp:3V3", "red", [ "v-28.8", "h172.95", "v57.6", "h28.8" ] ],
+    [ "esp:22", "oled1:SCL", "green", [ "h14.44", "v-96", "h-297.6" ] ],
+    [ "oled1:SDA", "esp:21", "green", [ "v-57.6", "h297.67", "v134.4" ] ],
+    [ "oled2:GND", "esp:GND.2", "black", [ "v-38.4", "h-115.2", "v48" ] ],
+    [ "oled2:VCC", "esp:3V3", "red", [ "v-57.6", "h-316.65", "v48", "h28.8" ] ],
+    [ "esp:21", "oled2:SDA", "green", [ "h24.04", "v48", "h249.6", "v-124.8", "h-67.2" ] ],
+    [ "oled2:SCL", "esp:22", "green", [ "v-86.4", "h-105.3", "v105.6" ] ],
+    [ "btn2:1.r", "esp:18", "green", [ "v0", "h134.6", "v28.8", "h134.4", "v-115.2" ] ],
+    [ "esp:GND.3", "btn1:2.l", "black", [ "h43.24", "v9.6" ] ],
+    [ "btn1:1.r", "esp:19", "green", [ "v0", "h38.6", "v-28.8", "h-96", "v-76.8" ] ],
+    [ "btn2:2.l", "esp:GND.1", "green", [ "h-67.2", "v0.2" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v67.2", "h-39.2", "v38.4" ] ],
+    [ "esp:GND.2", "pot1:GND", "black", [ "v-96", "h-91.16" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v48", "h-48.4", "v105.6" ] ]
+  ],
+  "dependencies": {}
+}
