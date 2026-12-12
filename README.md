@@ -17,11 +17,12 @@ The system uses two OLED displays to display song information, playback status, 
 🛠️ Hardware Components
 
 Component          |   Purpose
-ESP32 DevKit       | Main microcontroller
-2 × OLED (SSD1306) | Song information and lyrics display
-Push Buttons       | Play/Pause and Next controls
-Potentiometer      | Volume adjustment
-Computer/Laptop    | Python-based audio playback
+ESP32 DevKit       |  Main microcontroller
+2 × OLED (SSD1306) |  Song information and                                      
+                       lyrics display 
+Push Buttons       |  Play/Pause and Next controls
+Potentiometer      |  Volume adjustment
+Computer/Laptop    |  Python-based audio playback
 
 💻 Software and Technologies
 
